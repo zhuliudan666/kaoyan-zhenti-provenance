@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 数三真题 · 历年原型题溯源与难度点评</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#f6f4ef; --paper:#ffffff; --ink:#1c1a17; --ink2:#4a463f; --ink3:#807a70;
+  --line:#e3ded3; --line2:#efeae0;
+  --red:#c8452c; --red-soft:#fdf0eb; --blue:#2d5fb8; --blue-soft:#eef3fc; --green:#1c8a6b; --green-soft:#eaf6f1;
+  --gold:#b57b1a; --gold-soft:#fbf3e2;
+  --shadow:0 1px 2px rgba(40,30,10,.05),0 8px 28px rgba(40,30,10,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei","Source Han Sans SC",sans-serif;
+  font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
+.katex{font-size:1.06em}
+.katex-display{margin:.55em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;background:
+   radial-gradient(900px 420px at 85% -10%, rgba(200,69,44,.14), transparent 60%),
+   radial-gradient(700px 380px at 0% 110%, rgba(45,95,184,.10), transparent 60%),
+   linear-gradient(180deg,#fbfaf7 0%, #f4f1ea 100%);
+   border-bottom:1px solid var(--line); padding:42px 24px 30px; overflow:hidden}
+.hero-in{max-width:1120px;margin:0 auto;position:relative}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:.14em;color:var(--red);
+  font-weight:700;background:var(--red-soft);border:1px solid #f3d3c8;padding:4px 12px;border-radius:999px}
+.kicker i{width:6px;height:6px;border-radius:50%;background:var(--red);display:inline-block}
+h1{font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;font-weight:900;
+  font-size:clamp(30px,4.6vw,48px);line-height:1.22;letter-spacing:.01em;margin:16px 0 10px}
+h1 em{font-style:normal;color:var(--red)}
+.sub{color:var(--ink2);max-width:860px;font-size:15.5px}
+.sub b{color:var(--ink)}
+.srcbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.srcbar span{font-size:12.5px;color:var(--ink2);background:#fff;border:1px solid var(--line);padding:3px 11px;border-radius:999px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.kpi .num{font-family:"DIN Alternate","Bahnschrift","Noto Serif SC",serif;font-weight:800;font-size:32px;line-height:1.1;color:var(--ink);letter-spacing:-.01em}
+.kpi .num small{font-size:14px;font-weight:600;color:var(--ink3);margin-left:3px;white-space:nowrap}
+.kpi .lab{font-size:12.5px;color:var(--ink3);margin-top:2px}
+
+/* ---------- Layout ---------- */
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+section.block{margin-top:30px}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}
+.sec-head h2{font-family:"Noto Serif SC","Songti SC",serif;font-size:21px;font-weight:800;margin:0;letter-spacing:.02em}
+.sec-head .hint{font-size:12.5px;color:var(--ink3)}
+
+/* viz panel */
+.viz{display:grid;grid-template-columns:1.05fr 1.55fr;gap:14px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.panel h3{margin:0 0 10px;font-size:14px;font-weight:700;color:var(--ink2);display:flex;justify-content:space-between;align-items:center}
+.panel h3 small{font-weight:500;color:var(--ink3);font-size:12px}
+.diffrow{display:grid;grid-template-columns:100px 1fr 36px;align-items:center;gap:10px;margin:7px 0;font-size:12.5px;color:var(--ink2)}
+.diffbar{height:10px;border-radius:6px;background:var(--line2);overflow:hidden}
+.diffbar i{display:block;height:100%;border-radius:6px}
+.diffrow b{text-align:right;font-weight:700;color:var(--ink)}
+.modrow{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.modpill{flex:1;min-width:0;border-radius:10px;padding:7px 11px 6px;border:1px solid var(--line);font-size:12.5px;color:var(--ink2)}
+.modpill .mp-top{display:flex;justify-content:space-between;align-items:baseline;gap:4px;white-space:nowrap}
+.modpill b{font-size:19px;font-weight:800;line-height:1.2}
+.modpill b small{font-size:11.5px;font-weight:600;margin-left:1px}
+.modpill .mp-sub{font-size:11.5px;color:var(--ink3);white-space:nowrap;margin-top:1px}
+.modpill.h{border-color:#f0c9bf;background:var(--red-soft)} .modpill.h b{color:var(--red)}
+.modpill.l{border-color:#c9d7f2;background:var(--blue-soft)} .modpill.l b{color:var(--blue)}
+.modpill.p{border-color:#bfe3d5;background:var(--green-soft)} .modpill.p b{color:var(--green)}
+.yearsvg{width:100%;height:auto;display:block}
+.yearnote{font-size:12px;color:var(--ink3);margin-top:4px;line-height:1.6}
+.yearnote b{color:var(--red)}
+
+/* toc */
+.toc{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.toc a{display:flex;gap:10px;align-items:center;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);
+  border-radius:11px;padding:8px 10px;transition:.15s}
+.toc a:hover{border-color:#d6c9b4;transform:translateY(-1px);box-shadow:var(--shadow)}
+.toc .tn{font-family:"DIN Alternate","Bahnschrift",sans-serif;font-weight:800;font-size:17px;width:30px;height:30px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;flex:none;color:#fff}
+.toc .tt{font-size:12px;line-height:1.35;color:var(--ink2);min-width:0}
+.toc .tt b{display:block;font-size:12.5px;color:var(--ink);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toc .tt span{color:var(--ink3);font-size:11px}
+.m-h{background:var(--red)} .m-l{background:var(--blue)} .m-p{background:var(--green)}
+
+/* filters */
+.filters{position:sticky;top:0;z-index:20;background:rgba(246,244,239,.92);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);padding:10px 0;margin-top:26px}
+.filters .in{max-width:1120px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.filters .lab{font-size:12.5px;color:var(--ink3);margin-right:2px}
+.fbtn{border:1px solid var(--line);background:#fff;color:var(--ink2);font:inherit;font-size:13px;padding:4px 13px;border-radius:999px;cursor:pointer;transition:.15s}
+.fbtn:hover{border-color:#cdbfa8}
+.fbtn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.filters .sp{flex:1}
+.filters .count{font-size:12.5px;color:var(--ink3)}
+.filters .count b{color:var(--red)}
+
+/* card */
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);margin-top:18px;overflow:hidden;scroll-margin-top:90px}
+.card.hide{display:none}
+.card-top{display:flex;align-items:center;gap:14px;padding:14px 20px 12px;border-bottom:1px solid var(--line2)}
+.qnum{font-family:"DIN Alternate","Bahnschrift",sans-serif;font-weight:800;font-size:24px;width:46px;height:46px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;color:#fff;flex:none;letter-spacing:.02em}
+.card-top .mid{flex:1;min-width:0}
+.card-top .t1{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card-top h3{margin:0;font-size:17px;font-weight:800;letter-spacing:.01em;font-family:"Noto Serif SC","Songti SC",serif}
+.tag{font-size:11.5px;padding:1px 8px;border-radius:6px;border:1px solid var(--line);color:var(--ink2);background:#faf8f4;white-space:nowrap}
+.tag.kind{background:#f3efe7}
+.tag.mod-h{color:var(--red);border-color:#f0c9bf;background:var(--red-soft)}
+.tag.mod-l{color:var(--blue);border-color:#c9d7f2;background:var(--blue-soft)}
+.tag.mod-p{color:var(--green);border-color:#bfe3d5;background:var(--green-soft)}
+.card-top .t2{display:flex;align-items:center;gap:10px;margin-top:3px;font-size:12px;color:var(--ink3);flex-wrap:wrap}
+.stars{letter-spacing:2px;color:var(--gold);font-size:13px;white-space:nowrap}
+.stars i{font-style:normal;color:#ddd6c8}
+.dlab{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:6px;background:var(--gold-soft);color:var(--gold);border:1px solid #efe0c0}
+.card-top .ch{color:var(--ink3)}
+
+.card-body{display:grid;grid-template-columns:1.02fr .98fr;gap:0}
+.col{padding:16px 20px 18px}
+.col.paper{border-right:1px dashed var(--line)}
+.col h4{margin:0 0 10px;font-size:12.5px;font-weight:800;letter-spacing:.12em;color:var(--ink3);display:flex;align-items:center;gap:7px;text-transform:uppercase}
+.col h4 .dot{width:7px;height:7px;border-radius:50%;background:var(--red);display:inline-block;box-shadow:0 0 0 3px var(--red-soft)}
+.col.proto h4 .dot{background:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+.col h4 .pmeta{margin-left:auto;font-weight:600;letter-spacing:0;color:var(--blue);font-size:12px;background:var(--blue-soft);
+  border:1px solid #d3e0f5;border-radius:6px;padding:1px 8px;text-transform:none}
+.stem{font-family:"Noto Serif SC","Songti SC","STSong",serif;font-size:15.3px;line-height:1.95;color:var(--ink)}
+.stem .stmts p{margin:2px 0}
+.optgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;margin-top:8px;font-size:14.3px;line-height:1.7}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;margin:8px 0 0;padding:0;list-style:none;font-size:14.3px}
+.opts li{display:flex;gap:7px;align-items:baseline}
+.opts li b{font-weight:700;color:var(--ink2);flex:none}
+.opts.c4{grid-template-columns:repeat(4,1fr)}
+.opts.c1{grid-template-columns:1fr 1fr}
+.answer{display:flex;gap:10px;align-items:baseline;margin-top:12px;background:#faf8f3;border:1px solid var(--line2);border-radius:10px;padding:8px 12px;font-size:14px}
+.answer .k{flex:none;font-size:11.5px;font-weight:800;letter-spacing:.08em;color:#fff;background:var(--ink);border-radius:5px;padding:1px 7px;position:relative;top:-1px}
+.answer .v{color:var(--ink);font-weight:600}
+.review{margin-top:10px;font-size:13.8px;line-height:1.85;color:var(--ink2)}
+.review .k{font-weight:800;color:var(--red);margin-right:6px;font-size:12.5px;letter-spacing:.04em}
+.review b{color:var(--ink)}
+.tie{margin-top:10px;font-size:12.8px;color:#5b4a2a;background:var(--gold-soft);border:1px solid #f0e2c4;border-radius:9px;padding:6px 10px;line-height:1.65}
+.col.proto .stem{font-size:14.6px}
+.more{margin:14px 0 0;border-top:1px solid var(--line2);padding-top:10px}
+.more .mh{font-size:12px;font-weight:700;color:var(--ink3);letter-spacing:.06em;margin-bottom:7px;display:flex;align-items:center;gap:6px}
+.more .mh span{color:var(--ink3);font-weight:500;letter-spacing:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:baseline;gap:5px;font-size:12px;border:1px solid var(--line);background:#faf9f6;border-radius:7px;padding:3px 8px;color:var(--ink2);white-space:nowrap;text-decoration:none;cursor:pointer;transition:.15s}
+.chip:hover{border-color:#cdbfa8;background:#fff}
+.chip .go{font-size:10px;color:var(--ink3);margin-left:1px}
+.chip b{color:var(--blue);font-weight:800;font-size:12.5px}
+.chip i{font-style:normal;color:var(--ink3)}
+.chip em{font-style:normal;font-weight:700;color:var(--ink);font-size:11.5px;background:#fff;border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-left:2px}
+
+/* 其余原型题汇总（文末） */
+.sum-panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 18px 14px;box-shadow:var(--shadow)}
+.sum-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--line2);margin-bottom:4px}
+.sum-bar .lab{font-size:12.5px;color:var(--ink3)}
+.sum-bar .sp{flex:1}
+.sum-bar .count{font-size:12.5px;color:var(--ink3)}
+.sum-bar .count b{color:var(--red)}
+.pgroup{display:flex;gap:12px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line2);break-inside:avoid}
+.pgroup:last-child{border-bottom:none}
+.pno{flex:none;width:52px;font-family:"DIN Alternate","Bahnschrift",sans-serif;font-weight:800;font-size:13px;color:var(--ink2);
+  background:#faf8f3;border:1px solid var(--line);border-radius:7px;text-align:center;padding:2px 0;margin-top:1px;line-height:1.6}
+.pitems{display:flex;flex-direction:column;gap:10px;flex:1;min-width:0}
+.pent{border:1px solid var(--line);border-radius:11px;padding:8px 11px 10px;background:#fdfdfb;transition:.15s;scroll-margin-top:96px}
+.pent:hover{border-color:#d6c9b4;box-shadow:var(--shadow)}
+.pitem{display:flex;align-items:center;gap:6px;text-decoration:none;font-size:12.5px;color:var(--ink2);white-space:nowrap;cursor:pointer;padding:1px 2px}
+.pitem b{color:var(--blue);font-weight:800;font-size:14px}
+.pitem i{font-style:normal;color:var(--ink3)}
+.pitem em{font-style:normal;font-weight:700;color:var(--ink);font-size:11.5px;background:#fff;border:1px solid var(--line);border-radius:4px;padding:0 5px}
+.pitem .to{color:var(--red);font-weight:700;font-size:12px;margin-left:auto;padding-left:10px}
+.pitem .mdot{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
+.pimg{margin-top:7px;border-top:1px dashed var(--line2);padding-top:7px;overflow-x:auto}
+.pimg img{display:block;width:100%;max-width:1000px;height:auto;border-radius:6px}
+.noimg .pimg{display:none}
+.d-h{background:var(--red)} .d-l{background:var(--blue)} .d-p{background:var(--green)}
+.pent.hide,.pgroup.hide{display:none}
+.pent.flash{animation:pflash 1.7s ease}
+@keyframes pflash{0%{background:#fff3dc;border-color:#e0a63a;box-shadow:0 0 0 2px rgba(224,166,58,.55)}100%{background:#fdfdfb;border-color:var(--line);box-shadow:none}}
+.card.flash{animation:cflash 1.9s ease}
+@keyframes cflash{0%{box-shadow:0 0 0 3px rgba(224,166,58,.85), var(--shadow)}100%{box-shadow:var(--shadow)}}
+
+/* footer */
+.foot{margin:34px 0 50px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px;font-size:12.8px;color:var(--ink2);line-height:1.9}
+.foot h3{font-size:14px;margin:0 0 8px;color:var(--ink);letter-spacing:.04em}
+.foot b{color:var(--ink)}
+.foot .cols{display:grid;grid-template-columns:1fr 1fr;gap:8px 30px}
+@media (max-width:980px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .viz{grid-template-columns:1fr}
+  .toc{grid-template-columns:repeat(2,1fr)}
+  .card-body{grid-template-columns:1fr}
+  .col.paper{border-right:none;border-bottom:1px dashed var(--line)}
+  .foot .cols{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .toc{grid-template-columns:1fr}
+  .optgrid,.opts{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr 1fr}
+  .col{padding:14px 14px 16px}
+  .card-top{padding:12px 14px}
+  .pimg img{width:680px;max-width:none}
+  .pgroup{gap:8px}
+  .pno{width:44px;font-size:12px}
+  .pitem .to{padding-left:6px}
+}
+@media print{
+  body{background:#fff}
+  .filters,.toc,.viz,.foot .noprint{display:none}
+  .card{break-inside:avoid;box-shadow:none}
+  .hero{padding:10px 0}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <span class="kicker"><i></i>2027 考研数学（三）· 真题溯源</span>
+    <h1>2027 数三真题的<em>“前世”</em><br>—— 22 道题的历年原型题与难度点评</h1>
+    <p class="sub">把 2027 年全国硕士研究生招生考试数学（三）的 <b>22 道题</b>逐题拆开，回到于文涛《考研数学真题一本通（1987—2026）》的 <b>343 页</b>分章题库里找“原型”：每题至少给出一道具名原题的完整题干，其余同源题按<b>题号</b>（书内例号 · 年份卷种 · 分值 · 书页码）列出，并附逐题难度点评。</p>
+    <div class="srcbar">
+      <span>真题来源：2027 考研数学三试题（无水印版）</span>
+      <span>原型库：27版《87–26年真题》分类一本通 · 高数 / 线代 / 概率 全书</span>
+      <span>页码 = 书页码（PDF 页 = 书页 + 7）</span>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="num">22<small>道</small></div><div class="lab">2027 数三真题（选择10 / 填空6 / 解答6）</div></div>
+      <div class="kpi"><div class="num" id="kTotal">—</div><div class="lab" id="kTotalLab">原型题索引（主原型 22 条 + 其余 122 条）</div></div>
+      <div class="kpi"><div class="num" id="kS3">—</div><div class="lab" id="kS3Lab">出自数三卷种的原型</div></div>
+      <div class="kpi"><div class="num" id="kCover">—</div><div class="lab">原型年份跨度（1987—2026）</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="block">
+    <div class="sec-head"><h2>一眼看全貌</h2><span class="hint">难度分布 · 科目分布 · 原型年份分布</span></div>
+    <div class="viz">
+      <div class="panel">
+        <h3>难度分布 <small>按 2027 各题综合难度</small></h3>
+        <div id="diffBars"></div>
+        <div class="modrow" id="modPills"></div>
+      </div>
+      <div class="panel">
+        <h3>原型题年份分布 <small>1987—2026 · 柱色越深代表当年被引用越多</small></h3>
+        <div id="yearChart"></div>
+        <div class="yearnote" id="yearNote"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="sec-head"><h2>题目索引</h2><span class="hint">点击直达对应题卡</span></div>
+    <div class="toc" id="toc"></div>
+  </section>
+
+</div>
+
+<div class="filters" id="filters">
+  <div class="in">
+    <span class="lab">科目</span>
+    <button class="fbtn on" data-mod="all">全部</button>
+    <button class="fbtn" data-mod="高数">高等数学</button>
+    <button class="fbtn" data-mod="线代">线性代数</button>
+    <button class="fbtn" data-mod="概率">概率统计</button>
+    <span class="lab" style="margin-left:12px">难度</span>
+    <button class="fbtn on" data-diff="all">全部</button>
+    <button class="fbtn" data-diff="low">★–★★</button>
+    <button class="fbtn" data-diff="mid">★★★</button>
+    <button class="fbtn" data-diff="high">★★★★</button>
+    <span class="sp"></span>
+    <span class="count" id="cnt"></span>
+  </div>
+</div>
+
+<main class="wrap" id="list"></main>
+
+<div class="wrap">
+  <section class="block" id="sum">
+    <div class="sec-head"><h2>附 · 其余原型题汇总</h2><span class="hint">按书页码排序 · 每条附原书题干裁剪图（含选项，跨页已拼接） · 点标题跳到对应的 2027 题卡 · 题卡里的原型标签也能点到这里</span></div>
+    <div class="sum-panel">
+      <div class="sum-bar" id="sumBtns">
+        <span class="lab">科目</span>
+        <button class="fbtn on" data-sm="all">全部</button>
+        <button class="fbtn" data-sm="高数">高等数学</button>
+        <button class="fbtn" data-sm="线代">线性代数</button>
+        <button class="fbtn" data-sm="概率">概率统计</button>
+        <button class="fbtn on" id="stemToggle" type="button">收起题干</button>
+        <span class="sp"></span>
+        <span class="count" id="sumCnt"></span>
+      </div>
+      <div id="sumList"></div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <div class="foot">
+    <h3>说明与口径</h3>
+    <div class="cols">
+      <div>
+        <b>1. 原型怎么选。</b>每个 2027 题目先定“考点 + 设问方式 + 解法结构”，再在同章内选一条最贴近的真题作<b>主原型</b>（给完整题干，含选项），同章同型的其余真题列为“其余原型题（题号）”。主原型优先选与 2027 题同构（同问法/同结构）者，其次兼顾数三卷种与近年份。<br>
+        <b>2. 题号写法。</b>“例 N · 年份-卷种 · 分值 · P页码”。年份如 2002；卷种中 “3” 表示数三，“1,2,3” 表示数一/二/三同题，“2” 为数二；“1987-3” 等为早期卷种。页码为《一本通》印刷页码。
+      </div>
+      <div>
+        <b>3. 2027 题面。</b>依 2027 数学（三）试题（无水印版）录入；第 1 题右段分母按卷意（使选项自洽）记为 $a^x-1$。<br>
+        <b>4. 难度刻度。</b>★ 送分 / ★★ 基础 / ★★★ 中档 / ★★★★ 较难 / ★★★★★ 压轴（本卷无）。点评含答案、关键步骤与易错点，供对答案与二刷定位，不代替完整解答。<br>
+        <b class="noprint">5. 打印。</b>浏览器直接 Ctrl+P 即可输出 A4；筛选条与图表会自动隐藏。
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/*__DATA__*/
+(function(){
+  const S = PAYLOAD.stats, Q = PAYLOAD.questions;
+  const MODCLS = {'高数':'m-h','线代':'m-l','概率':'m-p'};
+  const MODNAME = {'高数':'高等数学','线代':'线性代数','概率':'概率统计'};
+  const star = n => '★'.repeat(n) + '<i>' + '★'.repeat(5-n) + '</i>';
+  const pad = n => (n<10?'0':'') + n;
+  const fix = s => String(s).replace(/<(?!\/?(?:div|br|span|p|b|i|em|sub|sup|ol|li)\b)/g, '&lt;');
+
+  // KPIs
+  document.getElementById('kTotal').textContent = S.total;
+  document.getElementById('kTotalLab').textContent = '原型题索引（主原型 ' + Q.length + ' 条 + 其余 ' + (S.total - Q.length) + ' 条）';
+  document.getElementById('kS3').innerHTML = S.s3 + '<small>条</small>';
+  document.getElementById('kS3Lab').textContent = '出自数三卷种的原型（含数一/二/三共用，占比 ' + Math.round(S.s3/S.total*100) + '%）';
+  document.getElementById('kCover').innerHTML = (S.years[1]-S.years[0]+1) + '<small>年</small>';
+
+  // difficulty bars
+  const DLAB = {1:'★ 送分',2:'★★ 基础',3:'★★★ 中档',4:'★★★★ 较难',5:'★★★★★ 压轴'};
+  const DCOL = {1:'#9bb59a',2:'#7fa3d4',3:'#e0a63a',4:'#c8452c',5:'#7a2d1c'};
+  const maxD = Math.max(...Object.values(S.diff),1);
+  document.getElementById('diffBars').innerHTML = [1,2,3,4,5].map(k=>{
+    const c = S.diff[k]||0;
+    return `<div class="diffrow"><span>${DLAB[k]}</span><div class="diffbar"><i style="width:${Math.max(c/maxD*100, c?6:0)}%;background:${DCOL[k]}"></i></div><b>${c} 题</b></div>`;
+  }).join('');
+
+  // module pills (题数 + 原型条数)
+  document.getElementById('modPills').innerHTML = ['高数','线代','概率'].map(m=>{
+    const n = Q.filter(x=>x.mod===m).length;
+    const r = S.bymod[m];
+    const cls = {'高数':'h','线代':'l','概率':'p'}[m];
+    return `<div class="modpill ${cls}"><div class="mp-top"><span>${MODNAME[m]}</span><b>${n}<small>题</small></b></div><div class="mp-sub">${r} 条原型索引</div></div>`;
+  }).join('');
+
+  // year chart (SVG)
+  (function(){
+    const y0 = S.years[0], y1 = S.years[1], n = y1-y0+1;
+    const W = 720, H = 190, padL = 10, padR = 10, padT = 16, padB = 34;
+    const bw = (W-padL-padR)/n;
+    const maxV = Math.max(...Object.values(S.byyear));
+    let bars = '', ticks = '';
+    for(let i=0;i<n;i++){
+      const yr = y0+i, v = S.byyear[yr]||0;
+      const h = v===0 ? 0 : Math.max(4, (H-padT-padB) * v / maxV);
+      const x = padL + i*bw + bw*0.14, w = bw*0.72, y = H-padB-h;
+      const recent = yr>=2022;
+      const fill = v===0 ? '#e9e4d9' : (recent ? '#c8452c' : `rgba(45,95,184,${0.28 + 0.62*v/maxV})`);
+      bars += `<rect x="${x.toFixed(1)}" y="${(v===0?H-padB-2:y).toFixed(1)}" width="${w.toFixed(1)}" height="${Math.max(v===0?2:h,2).toFixed(1)}" rx="2" fill="${fill}"><title>${yr} 年：${v} 条</title></rect>`;
+      if(v>=Math.max(4, maxV*0.55)) bars += `<text x="${(x+w/2).toFixed(1)}" y="${(y-4).toFixed(1)}" font-size="10.5" text-anchor="middle" fill="${recent?'#c8452c':'#4a463f'}" font-weight="700">${v}</text>`;
+      if((yr%5===0) || yr===y0 || yr===y1){
+        ticks += `<text x="${(x+w/2).toFixed(1)}" y="${H-12}" font-size="10.5" text-anchor="middle" fill="${recent?'#c8452c':'#807a70'}" font-weight="${recent?'700':'400'}">${String(yr).slice(2)}</text>`;
+      }
+    }
+    document.getElementById('yearChart').innerHTML =
+      `<svg class="yearsvg" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">` +
+      `<line x1="${padL}" y1="${H-padB}" x2="${W-padR}" y2="${H-padB}" stroke="#e3ded3"/>` + bars + ticks + `</svg>`;
+    document.getElementById('yearNote').innerHTML =
+      `横轴为年份后两位。共引用 <b>${S.total}</b> 条原型（含重复出现），其中 <b>${S.s3}</b> 条出自数三卷种（含“数一/二/三”共用题），近五年（22—26）原型 <b>${S.recent}</b> 条。`;
+  })();
+
+  // TOC
+  document.getElementById('toc').innerHTML = Q.map(x=>{
+    const t = x.topic.split(' · ')[0];
+    return `<a href="#q${x.id}"><span class="tn ${MODCLS[x.mod]}">${pad(x.id)}</span><span class="tt"><b>${x.chapter}</b><span>${t} · ${x.main.no}（${x.main.meta.split(' · ')[0]}）</span></span></a>`;
+  }).join('');
+
+  // 其余原型题汇总索引（题卡标签 ↔ 文末汇总 双向锚点）
+  const okey = o => o[0]+'|'+o[1]+'|'+o[2]+'|'+o[3];
+  const SMAP = new Map(), SUMM = [];
+  const STEMS = PAYLOAD.stems || {};
+  Q.forEach(x=>x.others.forEach(o=>{
+    SMAP.set(okey(o), SUMM.length);
+    SUMM.push({no:o[0], yr:o[1], sc:o[2], pg:+String(o[3]).replace(/\D/g,''), qid:x.id, mod:x.mod, idx:SUMM.length, key:okey(o)});
+  }));
+  SUMM.sort((a,b)=> a.pg-b.pg || (parseInt(a.no.replace(/\D/g,''))||0)-(parseInt(b.no.replace(/\D/g,''))||0));
+
+  // Cards
+  const optClass = x => (x.opts && x.opts.length===4 && x.opts.every(o=>o.length<14)) ? 'c4' : 'c2';
+  document.getElementById('list').innerHTML = Q.map(x=>{
+    const opts = x.opts ? `<ol class="opts ${optClass(x)}">` + x.opts.map((o,i)=>`<li><b>${'ABCD'[i]}.</b><span>${fix(o.replace(/^[A-D]\.\s*/,''))}</span></li>`).join('') + `</ol>` : '';
+    const chips = x.others.map(o=>`<a class="chip" href="#sp${SMAP.get(okey(o))}" title="点击在文末汇总中查看"><b>${o[0]}</b><i>${o[1]}</i><em>${o[2]}</em><i>${o[3]}</i><span class="go">↗</span></a>`).join('');
+    return `
+    <article class="card" id="q${x.id}" data-mod="${x.mod}" data-diff="${x.diff}">
+      <div class="card-top">
+        <div class="qnum ${MODCLS[x.mod]}">${pad(x.id)}</div>
+        <div class="mid">
+          <div class="t1">
+            <h3>${x.topic}</h3>
+            <span class="tag kind">${x.kind} · ${x.score}分</span>
+            <span class="tag mod-${MODCLS[x.mod]}">${MODNAME[x.mod]}</span>
+            <span class="tag">${x.chapter}</span>
+          </div>
+          <div class="t2">
+            <span class="stars">${star(x.diff)}</span>
+            <span class="dlab">${x.dlabel}</span>
+            <span class="ch">主原型 ${x.main.no} · ${x.main.meta}</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <section class="col paper">
+          <h4><span class="dot"></span>2027 真题</h4>
+          <div class="stem">${fix(x.stem)}</div>
+          ${opts}
+          <div class="answer"><span class="k">答案</span><span class="v">${fix(x.answer)}</span></div>
+          <div class="review"><span class="k">难度点评</span>${fix(x.review)}</div>
+        </section>
+        <section class="col proto">
+          <h4><span class="dot"></span>原型题 · 主原型<span class="pmeta">${x.main.no} · ${x.main.meta}</span></h4>
+          <div class="stem">${fix(x.main.stem)}</div>
+          <div class="tie">◎ ${fix(x.main.tie)}</div>
+          <div class="more">
+            <div class="mh">其余原型题（${x.others.length} 条）<span>· 例号 · 年份卷种 · 分值 · 页码</span></div>
+            <div class="chips">${chips}</div>
+          </div>
+        </section>
+      </div>
+    </article>`;
+  }).join('');
+
+  // Filters
+  let fm = 'all', fd = 'all';
+  const cards = [...document.querySelectorAll('.card')];
+  function apply(){
+    let n = 0;
+    cards.forEach(c=>{
+      const dm = fm==='all' || c.dataset.mod===fm;
+      const df = fd==='all' || (fd==='low' && +c.dataset.diff<=2) || (fd==='mid' && +c.dataset.diff===3) || (fd==='high' && +c.dataset.diff>=4);
+      const ok = dm && df;
+      c.classList.toggle('hide', !ok);
+      if(ok) n++;
+    });
+    document.getElementById('cnt').innerHTML = `显示 <b>${n}</b> / 22 题`;
+  }
+  document.querySelectorAll('#filters .fbtn').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      if(b.dataset.mod){ fm = b.dataset.mod; document.querySelectorAll('#filters .fbtn[data-mod]').forEach(o=>o.classList.toggle('on', o===b)); }
+      if(b.dataset.diff){ fd = b.dataset.diff; document.querySelectorAll('#filters .fbtn[data-diff]').forEach(o=>o.classList.toggle('on', o===b)); }
+      apply();
+    });
+  });
+  apply();
+
+  // ---------- 文末：其余原型题汇总 ----------
+  (function(){
+    const wrapEl = document.getElementById('sumList');
+    let html = '', curPg = -1;
+    SUMM.forEach(s=>{
+      if(s.pg !== curPg){
+        if(curPg !== -1) html += '</div></div>';
+        curPg = s.pg;
+        html += `<div class="pgroup"><div class="pno">P.${s.pg}</div><div class="pitems">`;
+      }
+      const dot = {'高数':'d-h','线代':'d-l','概率':'d-p'}[s.mod];
+      const img = STEMS[s.key];
+      html += `<div class="pent" data-mod="${s.mod}">`
+           +  `<a class="pitem" id="sp${s.idx}" data-mod="${s.mod}" data-q="q${s.qid}" href="#q${s.qid}" title="点击跳到 2027 第 ${s.qid} 题"><i class="mdot ${dot}"></i><b>${s.no}</b><i>${s.yr}</i><em>${s.sc}</em><span class="to">→ 第 ${s.qid} 题</span></a>`
+           +  (img ? `<div class="pimg"><img loading="lazy" decoding="async" src="${img}" alt="${s.no} ${s.yr} 题干"></div>` : '')
+           +  `</div>`;
+    });
+    if(curPg !== -1) html += '</div></div>';
+    wrapEl.innerHTML = html;
+
+    const CNT = {all:SUMM.length};
+    ['高数','线代','概率'].forEach(m=>CNT[m]=SUMM.filter(s=>s.mod===m).length);
+    const LABEL = {all:'全部',高数:'高等数学',线代:'线性代数',概率:'概率统计'};
+    let sm = 'all';
+    function applySum(){
+      wrapEl.querySelectorAll('.pent').forEach(p=>p.classList.toggle('hide', !(sm==='all' || p.dataset.mod===sm)));
+      wrapEl.querySelectorAll('.pgroup').forEach(g=>g.classList.toggle('hide', !g.querySelector('.pent:not(.hide)')));
+      document.getElementById('sumCnt').innerHTML = `显示 <b>${CNT[sm]}</b> / ${CNT.all} 条`;
+    }
+    document.querySelectorAll('#sumBtns .fbtn[data-sm]').forEach(b=>{
+      b.textContent = LABEL[b.dataset.sm] + ' ' + CNT[b.dataset.sm];
+      b.addEventListener('click', ()=>{
+        sm = b.dataset.sm;
+        document.querySelectorAll('#sumBtns .fbtn[data-sm]').forEach(o=>o.classList.toggle('on', o===b));
+        applySum();
+      });
+    });
+    applySum();
+
+    // 收起 / 展开题干
+    const tg = document.getElementById('stemToggle');
+    tg.addEventListener('click', ()=>{
+      const off = wrapEl.classList.toggle('noimg');
+      tg.textContent = off ? '展开题干' : '收起题干';
+      tg.classList.toggle('on', !off);
+    });
+
+    function flash(el){ if(!el) return; el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'), 1900); }
+    const pentOf = el => el && el.closest ? el.closest('.pent') : null;
+
+    // 汇总条目 → 题卡（若目标题卡被筛选隐藏，先复位题卡筛选）
+    wrapEl.addEventListener('click', e=>{
+      const a = e.target.closest('.pitem'); if(!a) return;
+      const card = document.getElementById(a.dataset.q);
+      if(card && card.classList.contains('hide')){
+        fm = 'all'; fd = 'all';
+        document.querySelectorAll('#filters .fbtn[data-mod]').forEach(o=>o.classList.toggle('on', o.dataset.mod==='all'));
+        document.querySelectorAll('#filters .fbtn[data-diff]').forEach(o=>o.classList.toggle('on', o.dataset.diff==='all'));
+        apply();
+      }
+      setTimeout(()=>flash(card), 30);
+    });
+
+    // 题卡上的原型标签 → 汇总里对应条目（若汇总正被科目筛选，先复位；题干收起时自动展开）
+    document.getElementById('list').addEventListener('click', e=>{
+      const a = e.target.closest('a.chip'); if(!a) return;
+      const item = document.getElementById(a.getAttribute('href').slice(1));
+      const pent = pentOf(item);
+      if(pent && pent.classList.contains('hide')){
+        sm = 'all';
+        document.querySelectorAll('#sumBtns .fbtn[data-sm]').forEach(o=>o.classList.toggle('on', o.dataset.sm==='all'));
+        applySum();
+      }
+      if(wrapEl.classList.contains('noimg')){
+        wrapEl.classList.remove('noimg');
+        tg.textContent = '收起题干'; tg.classList.add('on');
+      }
+      setTimeout(()=>flash(pent || item), 30);
+    });
+  })();
+
+  // Math render
+  function renderMath(){
+    if(window.renderMathInElement){
+      renderMathInElement(document.body, {
+        delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+        throwOnError:false,
+        strict:false
+      });
+    }
+  }
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', ()=>setTimeout(renderMath, 60)); }
+  else { setTimeout(renderMath, 60); }
+})();
+</script>
+</body>
+</html>

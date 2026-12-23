@@ -1,0 +1,5 @@
+pymupdf
+numpy
+opencv-python
+rapidocr_onnxruntime
+playwright
